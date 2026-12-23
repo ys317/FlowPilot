@@ -1,0 +1,33 @@
+{
+  "benchmark": "FlowPilot DAG orchestration & fault-tolerance benchmark",
+  "environment": "Windows, Python stdlib, real SQLite WAL persistence + simulated work sleeps",
+  "dag_nodes": 10,
+  "sequential_vs_parallel": {
+    "runs_each": 25,
+    "sequential_mean_ms": 279.39,
+    "parallel_mean_ms": 169.77,
+    "speedup": 1.65,
+    "work_nodes_sleep_ms": 25
+  },
+  "checkpoint_overhead": {
+    "noop_nodes_per_run": 120,
+    "mean_ms_per_node_including_sqlite_persistence": 1.611
+  },
+  "crash_recovery": {
+    "cases": 30,
+    "resume_success_rate_pct": 100.0,
+    "zero_pre_crash_reruns_rate_pct": 100.0,
+    "pre_crash_completed_executions_reused": 150
+  },
+  "retry_and_schema_recovery": {
+    "cases": 30,
+    "recovered_rate_pct": 100.0,
+    "total_extra_attempts": 90,
+    "avg_extra_attempts_per_run": 3.0
+  },
+  "hitl": {
+    "approved_runs": 20,
+    "approved_resume_success_pct": 100.0,
+    "unapproved_side_effects_in_approved_and_rejected_cases": 0
+  }
+}
